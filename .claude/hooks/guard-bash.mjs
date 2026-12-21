@@ -30,7 +30,9 @@ for (const seg of cmd.split(/&&|\|\||;|\||\n/)) {
   if (['rm', 'del', 'erase', 'mv', 'move', 'ren', 'rename', 'touch', 'truncate', 'rmdir'].includes(name) && args.some(isLegacy)) {
     block(`【Hook】legacy/ のファイルは変更・移動・削除できません（CLAUDE.md 4-1）。\n実行しようとしたコマンド：${cmd}`);
   }
-  if (['cp', 'copy', 'xcopy', 'robocopy'].includes(name) && args.length >= 2 && isLegacy(args[args.length - 1])) {
+  // cp・copy・xcopy は最後の引数、robocopy は2番目の引数（robocopy <コピー元> <コピー先> [ファイル]）がコピー先
+  const dest = name === 'robocopy' ? args[1] : args[args.length - 1];
+  if (['cp', 'copy', 'xcopy', 'robocopy'].includes(name) && args.length >= 2 && dest && isLegacy(dest)) {
     block(`【Hook】legacy/ へはコピーできません（CLAUDE.md 4-1）。legacy からのコピーは可能です。\n実行しようとしたコマンド：${cmd}`);
   }
 }
