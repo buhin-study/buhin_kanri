@@ -18,8 +18,25 @@ const rules = [
   [/\brm\s+(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r)\b/, 'rm -rf は使えません。'],
   [/(jetty:run|spring-boot:run)/, 'サーバーの起動は終わらないコマンドです。人がターミナルで起動します（CLAUDE.md 7）。'],
   [/(rm|del|mv|cp|copy|move|>)\s[^\n;&|]*app\.db/i, 'app.db を変更・削除するコマンドは使えません（CLAUDE.md 4-2）。'],
-  [/(^|[\s;&|])(legacy\/|\.\/legacy\/)[^\n]*\s(>|>>)\s|(sed\s+-i|tee)\s[^\n]*legacy\//, 'legacy/ のファイルは変更できません（CLAUDE.md 4-1）。'],
+  [/(>>?|\btee\b(\s+-a)?)\s*["']?(\.\/)?legacy[\/\\]|\b(sed\s+-i|perl\s+-[a-z]*i)\b[^\n;&|]*legacy[\/\\]/i, 'legacy/ のファイルは変更できません（CLAUDE.md 4-1）。'],
 ];
+// legacy/ を書き換えるファイル操作（cp・copy は「コピー先」が legacy/ のときだけ止める。legacy からのコピーは可）
+const isLegacy = (t) => /^(\.\/)?legacy([\/\\]|$)/i.test(t);
+for (const seg of cmd.split(/&&|\|\||;|\||\n/)) {
+  const toks = seg.trim().split(/\s+/).map((t) => t.replace(/^["']|["']$/g, '')).filter(Boolean);
+  if (!toks.length) continue;
+  const name = toks[0].toLowerCase();
+  const args = toks.slice(1).filter((t) => !t.startsWith('-'));
+  if (['rm', 'del', 'erase', 'mv', 'move', 'ren', 'rename', 'touch', 'truncate', 'rmdir'].includes(name) && args.some(isLegacy)) {
+    block(`【Hook】legacy/ のファイルは変更・移動・削除できません（CLAUDE.md 4-1）。\n実行しようとしたコマンド：${cmd}`);
+  }
+  // cp・copy・xcopy は最後の引数、robocopy は2番目の引数（robocopy <コピー元> <コピー先> [ファイル]）がコピー先
+  const dest = name === 'robocopy' ? args[1] : args[args.length - 1];
+  if (['cp', 'copy', 'xcopy', 'robocopy'].includes(name) && args.length >= 2 && dest && isLegacy(dest)) {
+    block(`【Hook】legacy/ へはコピーできません（CLAUDE.md 4-1）。legacy からのコピーは可能です。\n実行しようとしたコマンド：${cmd}`);
+  }
+}
+
 for (const [re, msg] of rules) {
   if (re.test(cmd)) block(`【Hook】${msg}\n実行しようとしたコマンド：${cmd}`);
 }
