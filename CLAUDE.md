@@ -72,6 +72,8 @@ buhin_kanri/
 - 旧では `DbInitListener` が `DbUtil.setDbPath()` を呼んでいた。新では `config` の起動処理で同じく `DbUtil.setDbPath()` を呼ぶ
 - パスは `application.properties` に書く：`buhin.db.path=${user.home}/buhin-kanri/app.db`
 - 新システムではテーブル作成・初期データ投入をしない。DB がなければ、先に旧システムを一度起動して作る
+- DB の中身の確認には sqlite MCP（読み取り専用）を使う。パスは各自の `C:\Users\<ユーザー名>\buhin-kanri\app.db`（絶対パス）
+- sqlite MCP で app.db 以外のファイルを開かない
 
 ### 3-3. API
 
