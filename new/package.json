@@ -1,0 +1,12 @@
+{
+  "name": "buhin-kanri-new",
+  "version": "1.0.0",
+  "private": true,
+  "description": "自動車部品管理システム（新システム）の TypeScript",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
