@@ -7,7 +7,7 @@ table.cond, table.input { border-collapse: collapse; margin-bottom: 10px; }
 table.cond th, table.input th { background: #eef2f8; text-align: left; padding: 6px 10px; border: 1px solid #ccd; white-space: nowrap; }
 table.cond td, table.input td { padding: 6px 10px; border: 1px solid #ccd; }
 table.list { border-collapse: collapse; width: 100%; }
-table.list th { background: #003477; color: #fff; padding: 6px; border: 1px solid #aab; }
+table.list th { background: #2e7d32; color: #fff; padding: 6px; border: 1px solid #aab; } /* 新システムの例外（一覧表の見出し行を緑。旧は #003477）: CLAUDE.md 4-5 */
 table.list td { padding: 6px; border: 1px solid #ccd; }
 table.list td.ops a { margin-right: 8px; }
 td.num, input.num { text-align: right; }
