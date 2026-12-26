@@ -1,0 +1,28 @@
+body { margin: 0; font-family: "Meiryo", "Hiragino Sans", sans-serif; font-size: 14px; color: #222; background: #f1f8f1; } /* 新システムの例外（背景を薄い緑）: CLAUDE.md 4-5 */
+.header { background: #2e7d32; color: #fff; padding: 10px 20px; font-weight: bold; } /* 新システムの例外（ヘッダーを緑。旧は #003477）: CLAUDE.md 4-5 */
+.content { padding: 10px 20px 40px; }
+h1 { font-size: 18px; border-left: 5px solid #003477; padding-left: 8px; }
+h2 { font-size: 15px; margin-top: 24px; }
+table.cond, table.input { border-collapse: collapse; margin-bottom: 10px; }
+table.cond th, table.input th { background: #eef2f8; text-align: left; padding: 6px 10px; border: 1px solid #ccd; white-space: nowrap; }
+table.cond td, table.input td { padding: 6px 10px; border: 1px solid #ccd; }
+table.list { border-collapse: collapse; width: 100%; }
+table.list th { background: #003477; color: #fff; padding: 6px; border: 1px solid #aab; }
+table.list td { padding: 6px; border: 1px solid #ccd; }
+table.list td.ops a { margin-right: 8px; }
+td.num, input.num { text-align: right; }
+tr.row-yohacchu td { background: #fff4d6; }
+tr.row-kire td { background: #fde8e8; }
+tr.row-haiban td { color: #999; }
+.warn { color: #b06000; font-weight: bold; }
+.yohacchu-note { color: #b06000; margin-left: 8px; }
+.buttons { margin: 10px 0; }
+.buttons input { padding: 4px 16px; margin-right: 6px; }
+.buttons input.right { margin-left: 40px; }
+.req { color: #c00; margin-left: 2px; }
+.hint { color: #777; font-size: 12px; }
+.count { margin: 6px 0; }
+.msg-complete { background: #e3f4ea; color: #1e7b45; padding: 8px 12px; margin-bottom: 10px; }
+.msg-warn { background: #fff4d6; color: #8a5a00; padding: 8px 12px; margin-bottom: 10px; }
+.msg-info { color: #555; margin: 8px 0; }
+.msg-error { background: #fbe7e5; color: #b3261e; padding: 8px 12px; margin-bottom: 10px; }
